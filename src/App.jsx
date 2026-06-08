@@ -1,4 +1,17 @@
 import { useState } from "react";
+import img1 from "./assets/1.jpeg";
+import img2 from "./assets/2.jpeg";
+import img3 from "./assets/3.jpeg";
+import img4 from "./assets/4.jpeg";
+import img5 from "./assets/5.jpeg";
+import img6 from "./assets/6.jpeg";
+import img7 from "./assets/7.jpeg";
+import img8 from "./assets/8.jpeg";
+import img9 from "./assets/9.jpeg";
+import img10 from "./assets/10.jpeg";
+import img11 from "./assets/11.jpeg";
+import img12 from "./assets/12.jpeg";
+
 
 // ─── BRAND TOKENS ───────────────────────────────────────────────────────────
 const T = {
@@ -15,60 +28,22 @@ const T = {
 };
 
 // ─── PRODUCT DATA ────────────────────────────────────────────────────────────
+
 const PRODUCTS = [
-  {
-    id: 1, name: "GOD'S PLANNED Tee", type: "tshirt", tier: "A", price: 30000,
-    tag: "Bestseller", tagColor: T.accent,
-    description: "Our signature oversized tee. 'GOD'S PLANNED' rendered in elegant serif — a daily reminder that your story is already written in the stars.",
-    colors: [
-      { hex: "#FFFFFF", border: "#D5CDC3", name: "White",       ink: "#1A1A1A" },
-      { hex: "#1A1A1A", border: "#1A1A1A", name: "Black",       ink: "#FFFFFF" },
-      { hex: "#C4774A", border: "#C4774A", name: "Earth Brown", ink: "#1A1A1A" },
-    ],
-    sizes: ["S","M","L","XL"], design: "gp",
-  },
-  {
-    id: 2, name: "GOD'S PLANNED Premium Tee", type: "tshirt", tier: "B", price: 45000,
-    tag: "Premium", tagColor: T.gold,
-    description: "Heavyweight cotton, elevated construction. Premium version of our best-selling tee — because your faith deserves the finest.",
-    colors: [
-      { hex: "#FFFFFF", border: "#D5CDC3", name: "White", ink: "#1A1A1A" },
-      { hex: "#1A1A1A", border: "#1A1A1A", name: "Black", ink: "#FFFFFF" },
-    ],
-    sizes: ["S","M","L","XL"], design: "gp",
-  },
-  {
-    id: 3, name: "FAITH OVER FEAR Hoodie", type: "hoodie", tier: "A", price: 45000,
-    tag: "New Drop", tagColor: T.green,
-    description: "Oversized hoodie with Gothic-arch 'FAITH OVER FEAR' print and a centered cross. This is a statement you wear, not just say.",
-    colors: [
-      { hex: "#1A1A1A", border: "#1A1A1A", name: "Black",  ink: "#FFFFFF" },
-      { hex: "#F0EBE0", border: "#D5CDC3", name: "Cream",  ink: "#1A1A1A" },
-      { hex: "#374151", border: "#374151", name: "Slate",  ink: "#FFFFFF" },
-    ],
-    sizes: ["S","M","L","XL"], design: "fof",
-  },
-  {
-    id: 4, name: "FAITH OVER FEAR Premium Hoodie", type: "hoodie", tier: "B", price: 60000,
-    tag: "Premium", tagColor: T.gold,
-    description: "Premium fleece-lined interior, oversized silhouette, embroidered cross detail. The ultimate statement piece for the faithful.",
-    colors: [
-      { hex: "#1A1A1A", border: "#1A1A1A", name: "Black", ink: "#FFFFFF" },
-      { hex: "#F0EBE0", border: "#D5CDC3", name: "Cream", ink: "#1A1A1A" },
-    ],
-    sizes: ["S","M","L","XL"], design: "fof",
-  },
-  {
-    id: 5, name: "THE LOVE OF GOD Tee", type: "tshirt", tier: "A", price: 30000,
-    tag: null, tagColor: null,
-    description: "Clean. Bold. True. 'THE LOVE OF GOD' in structured sans-serif across the chest. Minimalism that speaks maximum faith.",
-    colors: [
-      { hex: "#FFFFFF", border: "#D5CDC3", name: "White", ink: "#1A1A1A" },
-      { hex: "#1A1A1A", border: "#1A1A1A", name: "Black", ink: "#FFFFFF" },
-    ],
-    sizes: ["S","M","L","XL"], design: "log",
-  },
+{id:1,name:"Classic Faith Tee",type:"shirt",price:35000,image:img1},
+{id:2,name:"Faith Over Fear Hoodie",type:"hoodie",price:65000,image:img2},
+{id:3,name:"Over Fear Tee",type:"shirt",price:35000,image:img3},
+{id:4,name:"God's Planned Tee",type:"shirt",price:35000,image:img4},
+{id:5,name:"Faith Over Fear Hoodie White",type:"hoodie",price:65000,image:img5},
+{id:6,name:"Faith Over Fear Tee Black",type:"shirt",price:35000,image:img6},
+{id:7,name:"Faith Over Fear Tee",type:"shirt",price:35000,image:img7},
+{id:8,name:"Classic Brown Tee",type:"shirt",price:35000,image:img8},
+{id:9,name:"Believe Tee",type:"shirt",price:35000,image:img9},
+{id:10,name:"Black Logo Tee",type:"shirt",price:35000,image:img10},
+{id:11,name:"Dual Collection Pack",type:"shirt",price:70000,image:img11},
+{id:12,name:"Collection Showcase",type:"shirt",price:35000,image:img12},
 ];
+
 
 // ─── SVG PRODUCT MOCKUP ──────────────────────────────────────────────────────
 function Mockup({ design, color, px = 200, type = "tshirt" }) {
@@ -375,7 +350,17 @@ export default function GodsPlannedStore() {
           ) : cart.map(item => (
             <div key={item.key} style={{ display:"flex", gap:14, padding:"14px 0", borderBottom:`1px solid ${T.border}` }}>
               <div style={{ flexShrink:0, background:T.cream, padding:8, display:"flex", alignItems:"center" }}>
-                <Mockup design={item.product.design} color={item.product.colors[item.colorIdx]} px={70} type={item.product.type} />
+                <img
+  src={product.image}
+  alt={product.name}
+  loading="lazy"
+  style={{
+    width: "100%",
+    height: "320px",
+    objectFit: "cover",
+    borderRadius: "12px"
+  }}
+/>
               </div>
               <div style={{ flex:1, minWidth:0 }}>
                 <p style={{ fontFamily:"'Times New Roman',serif", fontSize:14, fontWeight:700, lineHeight:1.3, marginBottom:4 }}>{item.product.name}</p>
@@ -440,7 +425,17 @@ export default function GodsPlannedStore() {
           padding:"48px 40px", minHeight:320,
           background: (modal.colors[mColorIdx]?.hex === "#FFFFFF" || modal.colors[mColorIdx]?.hex === "#F0EBE0") ? T.cream : "#EDEBE6"
         }}>
-          <Mockup design={modal.design} color={modal.colors[mColorIdx]} px={220} type={modal.type} />
+          <img
+  src={product.image}
+  alt={product.name}
+  loading="lazy"
+  style={{
+    width: "100%",
+    height: "320px",
+    objectFit: "cover",
+    borderRadius: "12px"
+  }}
+/>
         </div>
 
         {/* Info pane */}
@@ -566,7 +561,17 @@ export default function GodsPlannedStore() {
                 onMouseEnter={e => e.currentTarget.style.transform = "translateY(-4px)"}
                 onMouseLeave={e => e.currentTarget.style.transform = "translateY(0)"}
               >
-                <Mockup design={p.design} color={p.colors[ci]} px={150} type={p.type} />
+                <img
+  src={product.image}
+  alt={product.name}
+  loading="lazy"
+  style={{
+    width: "100%",
+    height: "320px",
+    objectFit: "cover",
+    borderRadius: "12px"
+  }}
+/>
                 <div style={{ width:"100%" }}>
                   {p.tag && <span style={{ fontFamily:"'Helvetica Neue',Arial,sans-serif", fontSize:8, letterSpacing:2, background:p.tagColor, color:"#fff", padding:"3px 8px", textTransform:"uppercase" }}>{p.tag}</span>}
                   <p style={{ fontFamily:"'Times New Roman',serif", fontSize:15, color:T.bg, marginTop:8, marginBottom:4 }}>{p.name}</p>
@@ -670,7 +675,17 @@ export default function GodsPlannedStore() {
                         fontFamily:"'Helvetica Neue',Arial,sans-serif", textTransform:"uppercase"
                       }}>{p.tag}</span>
                     )}
-                    <Mockup design={p.design} color={p.colors[ci]} px={185} type={p.type} />
+                    <img
+  src={product.image}
+  alt={product.name}
+  loading="lazy"
+  style={{
+    width: "100%",
+    height: "320px",
+    objectFit: "cover",
+    borderRadius: "12px"
+  }}
+/>
                   </div>
 
                   {/* Info */}
@@ -765,7 +780,7 @@ export default function GodsPlannedStore() {
                       <div key={f.key}>
                         <label style={{ display:"block", fontFamily:"'Helvetica Neue',Arial,sans-serif", fontSize:10, letterSpacing:3, textTransform:"uppercase", color:T.muted, marginBottom:7 }}>{f.label}</label>
                         <input type={f.type} value={form[f.key]} placeholder={f.ph}
-                          onChange={e => setForm({ ...form, [f.key]: e.target.value })}
+                          onChange={e => setForm(prev => ({ ...prev, [f.key]: e.target.value }))}
                           style={{ width:"100%", padding:"12px 15px", border:`1px solid ${T.border}`, background:T.bgAlt, fontFamily:"'Helvetica Neue',Arial,sans-serif", fontSize:14 }}
                         />
                       </div>
@@ -773,7 +788,7 @@ export default function GodsPlannedStore() {
                     <div>
                       <label style={{ display:"block", fontFamily:"'Helvetica Neue',Arial,sans-serif", fontSize:10, letterSpacing:3, textTransform:"uppercase", color:T.muted, marginBottom:7 }}>Order Notes</label>
                       <textarea rows={3} value={form.notes} placeholder="Special instructions, preferred delivery time…"
-                        onChange={e => setForm({ ...form, notes: e.target.value })}
+                        onChange={e => setForm(prev => ({ ...prev, notes: e.target.value }))}
                         style={{ width:"100%", padding:"12px 15px", border:`1px solid ${T.border}`, background:T.bgAlt, fontFamily:"'Helvetica Neue',Arial,sans-serif", fontSize:14, resize:"vertical" }}
                       />
                     </div>
@@ -908,7 +923,17 @@ export default function GodsPlannedStore() {
               {cart.map(item => (
                 <div key={item.key} style={{ display:"flex", gap:12, marginBottom:14, paddingBottom:14, borderBottom:`1px solid ${T.border}` }}>
                   <div style={{ flexShrink:0, background:T.cream }}>
-                    <Mockup design={item.product.design} color={item.product.colors[item.colorIdx]} px={58} type={item.product.type} />
+                    <img
+  src={product.image}
+  alt={product.name}
+  loading="lazy"
+  style={{
+    width: "100%",
+    height: "320px",
+    objectFit: "cover",
+    borderRadius: "12px"
+  }}
+/>
                   </div>
                   <div style={{ flex:1, minWidth:0 }}>
                     <p style={{ fontFamily:"'Times New Roman',serif", fontSize:13, fontWeight:700, lineHeight:1.3, marginBottom:3 }}>{item.product.name}</p>
